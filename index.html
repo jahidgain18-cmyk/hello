@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kochi 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ffd6e0, #c8f7ff);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+/* container */
+.container {
+    width: 90%;
+    max-width: 350px;
+}
+
+/* hearts */
+.heart {
+    position: absolute;
+    animation: float 6s linear infinite;
+}
+@keyframes float {
+    from {transform: translateY(100vh);}
+    to {transform: translateY(-10vh);}
+}
+
+/* countdown */
+.countdown {
+    font-size: 2rem;
+    color: #ff4f81;
+}
+
+/* text */
+.text {
+    margin-bottom: 10px;
+}
+
+/* photo screen */
+.photoScreen {
+    display: none;
+}
+
+/* image */
+.photo {
+    width: 200px;
+    height: 200px;
+    border-radius: 20px;
+    object-fit: cover;
+    box-shadow: 0 0 20px pink;
+    animation: pop 1s ease;
+}
+
+@keyframes pop {
+    from {transform: scale(0);}
+    to {transform: scale(1);}
+}
+
+/* fireworks */
+.firework {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: white;
+    border-radius: 50%;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div id="countScreen">
+    <div class="text">⏳ Something beautiful is coming...</div>
+    <div class="countdown" id="countdown"></div>
+</div>
+
+<div class="photoScreen" id="photoScreen">
+    <img src="WhatsApp Image 2026-04-14 at 9.37.07 PM.jpeg" class="photo">
+    <div>🎉 Happy Birthday Kochi 💖</div>
+</div>
+
+</div>
+
+<!-- music -->
+<audio id="music" src="happy-birthday-crowd(chosic.com).mp3"></audio>
+
+<script>
+// hearts
+setInterval(()=>{
+    const h=document.createElement("div");
+    h.className="heart";
+    h.innerText="💖";
+    h.style.left=Math.random()*100+"vw";
+    h.style.fontSize=(10+Math.random()*20)+"px";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+},300);
+
+// fireworks
+function fireworks(){
+    for(let i=0;i<40;i++){
+        const f=document.createElement("div");
+        f.className="firework";
+        f.style.top=Math.random()*100+"vh";
+        f.style.left=Math.random()*100+"vw";
+        f.style.background=`hsl(${Math.random()*360},100%,70%)`;
+        document.body.appendChild(f);
+
+        setTimeout(()=>f.remove(),1000);
+    }
+}
+
+// countdown
+function startCountdown(){
+    const birthday=new Date("April 15, 2026 00:00:00").getTime();
+
+    setInterval(()=>{
+        const now=new Date().getTime();
+        const gap=birthday-now;
+
+        const h=Math.floor((gap/(1000*60*60))%24);
+        const m=Math.floor((gap/(1000*60))%60);
+        const s=Math.floor((gap/1000)%60);
+
+        countdown.innerText = h+"h : "+m+"m : "+s+"s";
+
+        if(gap<0){
+            showFinal();
+        }
+    },1000);
+}
+
+startCountdown();
+
+// final reveal
+function showFinal(){
+    document.getElementById("countScreen").style.display="none";
+    document.getElementById("photoScreen").style.display="block";
+
+    fireworks();
+    document.getElementById("music").play();
+}
+</script>
+
+</body>
+</html>
